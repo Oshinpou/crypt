@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buy MACX Tokens</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0a0a1a;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    }
+    input, button {
+      padding: 10px;
+      margin: 8px;
+      border-radius: 8px;
+      border: none;
+    }
+    input {
+      width: 80%;
+      font-size: 16px;
+    }
+    button {
+      background: #ffd166;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #qrcode {
+      margin: 20px auto;
+    }
+    #reader {
+      width: 300px;
+      margin: 20px auto;
+    }
+    #messageBox {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      min-height: 50px;
+      background: rgba(255,255,255,0.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Buy MACX Tokens</h2>
+    <p>Price per MACX: <span id="price">0.0008</span> BNB</p>
+    <input type="number" id="tokenInput" placeholder="Enter tokens (10 - 100,000,000)" min="10" max="100000000">
+    <br>
+    <button onclick="generateQRCode()">Generate QR Code</button><div id="calcBox">
+  <p>Total BNB to Pay: <span id="bnbAmount">0</span> BNB</p>
+</div>
+
+<div id="qrcode"></div>
+
+<div id="reader"></div>
+
+<div id="messageBox">Waiting for payment...</div>
+
+  </div>  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>  <script src="https://unpkg.com/html5-qrcode"></script>  <script>
+    const walletAddress = "0x9F0A2A125a825AcCD954e141d2e9fE8E7d94bFF6";
+    let pricePerToken = 0.0008; // starting price in BNB
+
+    function generateQRCode(){
+      let tokens = parseInt(document.getElementById("tokenInput").value);
+      if(isNaN(tokens) || tokens < 10 || tokens > 100000000){
+        alert("Please enter between 10 and 100,000,000 tokens.");
+        return;
+      }
+      let amountBNB = (tokens * pricePerToken).toFixed(6);
+      document.getElementById("bnbAmount").textContent = amountBNB;
+
+      document.getElementById("qrcode").innerHTML = "";
+      let uniqueId = Math.random().toString(36).substr(2,9);
+      let paymentURI = `bnb:${walletAddress}?amount=${amountBNB}&tx=${uniqueId}`;
+
+      new QRCode(document.getElementById("qrcode"), {
+        text: paymentURI,
+        width: 200,
+        height: 200,
+        colorDark : "#000000",
+        colorLight : "#ffffff",
+        correctLevel : QRCode.CorrectLevel.H
+      });
+
+      document.getElementById("messageBox").innerHTML = `QR Code generated. Send <b>${amountBNB} BNB</b> to wallet.`;
+    }
+
+    // QR scanner for confirmation
+    function onScanSuccess(decodedText, decodedResult) {
+      document.getElementById("messageBox").innerHTML = "✅ Payment detected: " + decodedText;
+      // After success, refresh QR code for new session
+      setTimeout(()=>{
+        document.getElementById("qrcode").innerHTML = "";
+        document.getElementById("messageBox").innerHTML = "QR code refreshed. Generate new one to buy again.";
+      },5000);
+    }
+
+    function onScanFailure(error) {
+      // ignore scanning errors
+    }
+
+    let html5QrcodeScanner = new Html5QrcodeScanner(
+      "reader", { fps: 10, qrbox: 250 }
+    );
+    html5QrcodeScanner.render(onScanSuccess, onScanFailure);
+  </script></body>
+</html>
