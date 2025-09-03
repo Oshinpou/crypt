@@ -1,0 +1,243 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Thank you — MACX Token Purchase</title>
+  <style>
+    :root{
+      --bg1:#060617;
+      --bg2:#0b1022;
+      --accent:#ffd166; /* gold */
+      --accent-2:#ffb84d;
+      --glow: 0 10px 40px rgba(255,177,77,0.12), inset 0 -8px 30px rgba(0,0,0,0.35);
+      --card-radius:20px;
+    }
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;}
+    body{
+      background: radial-gradient(1200px 600px at 10% 20%, rgba(255,177,77,0.04), transparent 8%),
+                  radial-gradient(900px 400px at 90% 80%, rgba(120,200,255,0.03), transparent 8%),
+                  linear-gradient(180deg,var(--bg1),var(--bg2));
+      display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;
+    }.stage{
+  width:920px;max-width:94vw;height:520px;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;
+  padding:28px;border-radius:var(--card-radius);backdrop-filter: blur(6px);
+  box-shadow: 0 8px 40px rgba(3,6,23,0.6);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+}
+
+/* left: 3D coin */
+.coin-wrap{display:flex;align-items:center;justify-content:center;height:100%;position:relative;}
+
+.coin-scene{
+  width:320px;height:320px;perspective:1200px;display:flex;align-items:center;justify-content:center;
+}
+
+.coin{
+  width:220px;height:220px;border-radius:50%;position:relative;transform-style:preserve-3d;animation:spin 6s cubic-bezier(.2,.9,.3,.95) infinite, floaty 6s ease-in-out infinite;
+  box-shadow: var(--glow);
+  transform-origin:50% 50% 0;
+}
+
+/* coin faces */
+.coin-face{
+  position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;
+  overflow:hidden;box-shadow:0 6px 28px rgba(0,0,0,0.5);
+}
+
+.coin-face.front{
+  background: radial-gradient(circle at 30% 25%, rgba(255,235,180,0.22), transparent 12%),
+              linear-gradient(180deg,#2b2f5a 0%, #131329 60%);
+  transform: translateZ(12px) rotateY(0deg);
+}
+.coin-face.back{
+  background: linear-gradient(180deg,#251e3b,#0f0d18);
+  transform: translateZ(-12px) rotateY(180deg);
+}
+
+/* rim simulated by pseudo element */
+.coin::before{
+  content:"";position:absolute;inset:0;border-radius:50%;transform:translateZ(-12px);
+  background: linear-gradient(90deg, #b57b1a, #ffd166 30%, #b57b1a 70%);
+  /* create thickness by using mask */
+  clip-path: inset(0 0 0 0 round 50%);
+  z-index:1;
+  filter:blur(0.2px);
+  height:100%;width:100%;
+}
+
+/* embossed MACX text */
+.logo{
+  font-weight:800;letter-spacing:6px;font-size:46px;font-family: 'Montserrat', sans-serif; text-transform:uppercase; color:transparent;
+  -webkit-text-stroke:1.6px rgba(255,218,150,0.22);
+  text-shadow: 0 2px 0 rgba(0,0,0,0.6), 0 8px 20px rgba(0,0,0,0.6), 0 1px 0 rgba(255,220,160,0.02) inset;
+  transform:translateZ(22px) scale(0.98);
+  position:relative;z-index:5;
+}
+
+/* shiny moving highlight */
+.shine{
+  position:absolute;inset:0;border-radius:50%;pointer-events:none;mix-blend-mode:screen;z-index:6;
+  background: linear-gradient(120deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.28) 38%, rgba(255,255,255,0.12) 48%, rgba(255,255,255,0.0) 60%);
+  transform:translateZ(30px) translateX(-140%);
+  animation:shimmer 2.4s ease-in-out infinite;
+  filter:blur(8px);
+}
+
+@keyframes shimmer{
+  0%{transform:translateZ(30px) translateX(-180%) rotate(12deg);}
+  50%{transform:translateZ(30px) translateX(20%) rotate(12deg);}
+  100%{transform:translateZ(30px) translateX(180%) rotate(12deg);}
+}
+
+@keyframes spin{
+  0%{transform:rotateY(0deg) rotateX(-6deg) translateZ(0);} 
+  100%{transform:rotateY(360deg) rotateX(-6deg) translateZ(0);} 
+}
+@keyframes floaty{
+  0%{transform: translateY(0) rotateY(0);}50%{transform: translateY(-10px) rotateY(180deg);}100%{transform: translateY(0) rotateY(360deg);}    
+}
+
+/* tiny reflective ripples */
+.front::after{
+  content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 70% 10%, rgba(255,255,255,0.08), transparent 10%),
+  radial-gradient(circle at 25% 80%, rgba(255,255,255,0.03), transparent 15%);
+  mix-blend-mode:screen;transform:translateZ(26px);
+}
+
+/* confetti and particles */
+.particles{position:absolute;inset:0;pointer-events:none;z-index:0;}
+.particle{position:absolute;width:8px;height:8px;border-radius:2px;opacity:0.95;transform-origin:center;animation:fall linear forwards;}
+@keyframes fall{
+  0%{transform:translateY(-20vh) translateX(0) rotate(0) scale(0.9);opacity:1}
+  100%{transform:translateY(110vh) translateX(60px) rotate(720deg) scale(1);opacity:0}
+}
+
+/* right column: text */
+.details{padding:18px 12px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.title{font-size:26px;font-weight:700;color:#fff}
+.sub{color:rgba(255,255,255,0.78);font-size:14px;line-height:1.5}
+.token-amt{background:linear-gradient(90deg, rgba(255,209,120,0.08), rgba(255,177,77,0.04));padding:12px;border-radius:12px;border:1px solid rgba(255,177,77,0.08);display:flex;gap:12px;align-items:center}
+.big{font-size:28px;font-weight:800;color:var(--accent);}
+.btns{display:flex;gap:12px;margin-top:8px}
+.btn{padding:10px 14px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.08);color:#fff;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#111;border:none;font-weight:700}
+
+footer{position:absolute;left:16px;bottom:14px;color:rgba(255,255,255,0.18);font-size:12px}
+
+/* responsive */
+@media (max-width:880px){
+  .stage{grid-template-columns:1fr;padding:20px;height:auto}
+  .coin-scene{margin:24px auto}
+}
+
+  </style>
+</head>
+<body>
+  <div class="stage" role="main">
+    <div class="coin-wrap">
+      <div class="coin-scene" aria-hidden="true">
+        <div class="coin" id="coin">
+          <div class="coin-face front">
+            <div class="logo">MACX</div>
+          </div>
+          <div class="coin-face back">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" style="transform:translateZ(20px);opacity:0.9">
+              <circle cx="12" cy="12" r="10" stroke="rgba(255,209,120,0.14)" stroke-width="1.5"/>
+              <path d="M8 12h8" stroke="rgba(255,209,120,0.18)" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="shine"></div>
+        </div>
+        <canvas class="particles" id="particles"></canvas>
+      </div>
+    </div><div class="details">
+  <div class="title">Thank you for buying MACX</div>
+  <div class="sub">Your purchase helps grow the MACX ecosystem. The token is now credited to your wallet — transaction success! Keep this page as confirmation or take a screenshot.</div>
+
+  <div class="token-amt" aria-live="polite">
+    <div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.6);">Amount purchased</div>
+      <div class="big" id="amount">0 MACX</div>
+    </div>
+    <div style="margin-left:auto;text-align:right">
+      <div style="font-size:12px;color:rgba(255,255,255,0.6)">Tx ID</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.9)" id="tx">—</div>
+    </div>
+  </div>
+
+  <div class="btns">
+    <button class="btn primary" id="done">Done</button>
+    <button class="btn" id="receipt">Download receipt</button>
+  </div>
+
+  <div style="margin-top:8px;color:rgba(255,255,255,0.6);font-size:13px">Tip: Click "Download receipt" to save this confirmation (PNG).</div>
+
+</div>
+
+<footer>MACX • Token purchase confirmation</footer>
+
+  </div>  <script>
+    // small script to animate particles + fill in demo data
+    (function(){
+      // demo values - replace these via server-side templating or JS variables when embedding
+      const demoAmount = localStorage.getItem('macx_amount') || '2500';
+      const demoTx = localStorage.getItem('macx_tx') || '0x' + Math.random().toString(16).slice(2,14);
+
+      document.getElementById('amount').textContent = demoAmount + ' MACX';
+      document.getElementById('tx').textContent = demoTx;
+
+      // particles canvas confetti
+      const canvas = document.getElementById('particles');
+      const ctx = canvas.getContext('2d');
+      function resize(){canvas.width = window.innerWidth; canvas.height = window.innerHeight}
+      window.addEventListener('resize', resize);resize();
+
+      const colors = ['#ffd166','#ff9f1c','#2ec4b6','#06d6a0','#8e2de2'];
+      const particles = [];
+      for(let i=0;i<48;i++){
+        particles.push({x:Math.random()*canvas.width, y:Math.random()*-canvas.height*0.6, s:6+Math.random()*10, vx:(Math.random()-0.5)*0.8, vy:1+Math.random()*2, r:Math.random()*360, color:colors[Math.floor(Math.random()*colors.length)], rotSpeed:(Math.random()-0.5)*6});
+      }
+      function loop(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        for(const p of particles){
+          p.x += p.vx; p.y += p.vy; p.r += p.rotSpeed;
+          if(p.y>canvas.height+40){p.y = -80; p.x = Math.random()*canvas.width}
+          ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r*Math.PI/180);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6);
+          ctx.restore();
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+
+      // download receipt button: capture coin area
+      document.getElementById('receipt').addEventListener('click', async ()=>{
+        // use html2canvas-like approach: create temporary svg snapshot of stage
+        try{
+          const node = document.querySelector('.stage');
+          const {width, height} = node.getBoundingClientRect();
+          // create svg foreignObject
+          const data = `<?xml version='1.0' encoding='utf-8'?><svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}'><foreignObject width='100%' height='100%'>${new XMLSerializer().serializeToString(node)}</foreignObject></svg>`;
+          const img = new Image();
+          const svg = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(data);
+          img.onload = ()=>{
+            const c = document.createElement('canvas'); c.width = width; c.height = height; const cx = c.getContext('2d');
+            cx.drawImage(img,0,0);
+            const a = document.createElement('a'); a.download = 'MACX-receipt.png'; a.href = c.toDataURL('image/png'); a.click();
+          };
+          img.src = svg;
+        }catch(e){
+          alert('Unable to capture receipt in this browser. Try taking a screenshot.');
+        }
+      });
+
+      // done button - close or navigate
+      document.getElementById('done').addEventListener('click', ()=>{
+        if(window.close) window.close(); else window.location.href = '/';
+      });
+
+    })();
+  </script></body>
+</html>
